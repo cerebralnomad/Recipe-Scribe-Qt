@@ -5,6 +5,8 @@ import_recipes.py
 Batch-converts word processor recipes (.doc, .docx, .rtf, .wps, .wpd, .odt)
 into .txt files laid out exactly as Recipe Scribe saves them.
 
+Run on the command line from the root directory containing the program files.
+
     python3 tools/import_recipes.py ~/MomsRecipes ~/ConvertedRecipes
 
 How it works
@@ -22,7 +24,8 @@ against the finished file. Anything the script is unsure about is still
 converted, but goes into a "review" folder with the reason recorded in
 import_report.csv.
 
-Needs LibreOffice and Python 3.8+. No Python packages, no PyQt6.
+Only needs LibreOffice, Python 3.8+, and the Recipe Scribe program files. 
+No Python packages, no PyQt6, or any virtual env required.
 """
 
 from __future__ import annotations
@@ -42,7 +45,7 @@ from typing import Dict, List, Optional, Tuple
 from xml.etree import ElementTree as ET
 
 EXTENSIONS = {".doc", ".docx", ".rtf", ".wps", ".wpd", ".odt"}
-BATCH_SIZE = 40
+BATCH_SIZE = 40  # How many files to process at once
 REVIEW_DIR = "review"
 REPORT_NAME = "import_report.csv"
 
